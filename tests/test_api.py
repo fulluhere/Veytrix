@@ -229,3 +229,24 @@ def test_predict_rejects_invalid_time(client, valid_transaction):
     response = client.post("/predict", json=valid_transaction)
 
     assert response.status_code == 422
+
+# --------------------------------------------------
+# Invalid floating-point values
+# --------------------------------------------------
+
+@pytest.mark.parametrize("invalid_value", [
+    "NaN",
+    "Infinity",
+    "-Infinity"
+])
+def test_predict_rejects_non_finite_values(
+    client, valid_transaction, invalid_value
+):
+    valid_transaction["V1"] = invalid_value
+
+    response = client.post(
+        "/predict",
+        json=valid_transaction
+    )
+
+    assert response.status_code == 422

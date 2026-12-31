@@ -23,8 +23,7 @@ import pandas as pd
 import shap
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
-
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 # --------------------------------------------------
 # 1. Project paths
@@ -102,38 +101,38 @@ class TransactionRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    Time: float
+    Time: FiniteFloat
 
-    V1: float
-    V2: float
-    V3: float
-    V4: float
-    V5: float
-    V6: float
-    V7: float
-    V8: float
-    V9: float
-    V10: float
-    V11: float
-    V12: float
-    V13: float
-    V14: float
-    V15: float
-    V16: float
-    V17: float
-    V18: float
-    V19: float
-    V20: float
-    V21: float
-    V22: float
-    V23: float
-    V24: float
-    V25: float
-    V26: float
-    V27: float
-    V28: float
+    V1: FiniteFloat
+    V2: FiniteFloat
+    V3: FiniteFloat
+    V4: FiniteFloat
+    V5: FiniteFloat
+    V6: FiniteFloat
+    V7: FiniteFloat
+    V8: FiniteFloat
+    V9: FiniteFloat
+    V10: FiniteFloat
+    V11: FiniteFloat
+    V12: FiniteFloat
+    V13: FiniteFloat
+    V14: FiniteFloat
+    V15: FiniteFloat
+    V16: FiniteFloat
+    V17: FiniteFloat
+    V18: FiniteFloat
+    V19: FiniteFloat
+    V20: FiniteFloat
+    V21: FiniteFloat
+    V22: FiniteFloat
+    V23: FiniteFloat
+    V24: FiniteFloat
+    V25: FiniteFloat
+    V26: FiniteFloat
+    V27: FiniteFloat
+    V28: FiniteFloat
 
-    Amount: float = Field(ge=0)
+    Amount: FiniteFloat = Field(ge=0)
 
 
 # --------------------------------------------------
