@@ -23,7 +23,15 @@ import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/")
+API_URL = os.getenv("API_URL")
+
+if not API_URL:
+    try:
+        API_URL = st.secrets["API_URL"]
+    except Exception:
+        API_URL = "http://127.0.0.1:8000"
+
+API_URL = API_URL.rstrip("/")
 
 SAMPLES_PATH = (
     BASE_DIR / "data" / "processed" / "demo_transactions.json"
