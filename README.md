@@ -1,6 +1,6 @@
-# Credit Card Fraud Detection System
+# Veytrix - Explainable AI-Powered Financial Fraud Detection
 
-An end-to-end machine learning project that detects potentially fraudulent credit card transactions using a Random Forest classifier. It includes data preprocessing, model comparison, threshold optimization, SHAP-based explainability, a FastAPI prediction service, and an interactive Streamlit dashboard.
+Veytrix is an end-to-end machine learning system that detects potentially fraudulent credit card transactions using a Random Forest classifier. It combines data preprocessing, model evaluation, threshold optimization, SHAP-based explainability, a FastAPI prediction service, and an interactive Streamlit dashboard.
 
 
 ## Live Demo

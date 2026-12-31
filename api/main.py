@@ -1,7 +1,7 @@
 
 
 """
-FastAPI service for Credit Card Fraud Detection.
+FastAPI service for Veytrix.
 
 Endpoints:
 GET  /        - API information
@@ -86,7 +86,7 @@ async def lifespan(app: FastAPI):
 # --------------------------------------------------
 
 app = FastAPI(
-    title="Credit Card Fraud Detection API",
+    title="Veytrix API",
     description="Machine Learning API for detecting potentially fraudulent transactions.",
     version="1.0.0",
     lifespan=lifespan
@@ -143,7 +143,7 @@ class TransactionRequest(BaseModel):
 def home():
 
     return {
-        "message": "Credit Card Fraud Detection API",
+        "message": "Veytrix API",
         "docs": "/docs",
         "health": "/health"
     }

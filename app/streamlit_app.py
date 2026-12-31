@@ -30,11 +30,10 @@ SAMPLES_PATH = (
 )
 
 st.set_page_config(
-    page_title="Credit Card Fraud Detection",
-    page_icon="💳",
+    page_title="Veytrix",
+    page_icon="🛡️",
     layout="wide"
 )
-
 
 # --------------------------------------------------
 # 2. Initialize input values
@@ -72,7 +71,7 @@ def load_sample(sample_name, samples):
 # 4. Dashboard heading
 # --------------------------------------------------
 
-st.title("💳 Credit Card Fraud Detection")
+st.title("🛡️ Veytrix")
 
 st.write(
     "An ML-powered dashboard that estimates the probability "
