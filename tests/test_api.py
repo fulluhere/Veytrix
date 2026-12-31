@@ -66,6 +66,7 @@ def valid_transaction():
     }
 
 
+
 # --------------------------------------------------
 # GET /
 # --------------------------------------------------
@@ -172,6 +173,58 @@ def test_predict_rejects_negative_amount(client, valid_transaction):
 def test_predict_rejects_extra_feature(client, valid_transaction):
 
     valid_transaction["UnexpectedFeature"] = 123
+
+    response = client.post("/predict", json=valid_transaction)
+
+    assert response.status_code == 422
+
+
+def test_health_returns_503_when_model_unavailable(client):
+    state.model = None
+
+    response = client.get("/health")
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Model is not loaded"
+
+
+def test_predict_returns_503_when_model_unavailable(client, valid_transaction):
+    state.model = None
+
+    response = client.post("/predict", json=valid_transaction)
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Model or SHAP explainer is not loaded"
+
+@pytest.mark.parametrize(
+    "probability, expected_prediction",
+    [
+        (0.2933, "LEGITIMATE"),
+        (0.2934, "FRAUD"),
+        (0.2935, "FRAUD"),
+    ],
+)
+def test_predict_threshold_boundary(
+    client, valid_transaction, probability, expected_prediction
+):
+    state.model = MockModel(probability=probability)
+
+    response = client.post("/predict", json=valid_transaction)
+
+    assert response.status_code == 200
+    assert response.json()["prediction"] == expected_prediction
+    assert response.json()["is_fraud"] == (expected_prediction == "FRAUD")
+
+def test_predict_accepts_zero_amount(client, valid_transaction):
+    valid_transaction["Amount"] = 0
+
+    response = client.post("/predict", json=valid_transaction)
+
+    assert response.status_code == 200
+
+
+def test_predict_rejects_invalid_time(client, valid_transaction):
+    valid_transaction["Time"] = "invalid"
 
     response = client.post("/predict", json=valid_transaction)
 
