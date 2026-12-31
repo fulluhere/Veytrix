@@ -33,6 +33,18 @@ This project addresses class imbalance and evaluates models using precision, rec
 **Test PR-AUC:** 0.7761
 **Test ROC-AUC:** 0.9529
 
+## Screenshots
+
+### Model Performance Overview
+![Veytrix Model Performance](docs/screenshots/01_score_card.png)
+
+### SHAP Prediction Explanation
+![SHAP Waterfall Explanation](docs/screenshots/02_shap_waterfall.png)
+
+### Decision Threshold Explorer
+![Decision Threshold Explorer](docs/screenshots/03_threshold_explorer.png)
+
+
 ## Dataset
 
 The project uses the Credit Card Fraud Detection dataset from Kaggle.
@@ -127,23 +139,36 @@ The features `V1-V28` are anonymized PCA components. Their importance reflects m
 ## Application Architecture
 
 ```text
-              Streamlit Dashboard
-                      |
-                      | HTTP Request
-                      v
-                FastAPI Backend
-                      |
-             ---------------------
-             |                   |
-        Random Forest         SHAP
-          Prediction       Explanation
-             |                   |
-             ---------------------
-                      |
-                JSON Response
-                      |
-                      v
-              Streamlit Results
+                  USER
+                   |
+                   v
+          STREAMLIT DASHBOARD
+           (Transaction Input)
+                   |
+                   | HTTP POST /predict
+                   v
+             FASTAPI BACKEND
+                   |
+          ---------------------
+          |                   |
+          v                   v
+     RANDOM FOREST           SHAP
+      CLASSIFIER           EXPLAINER
+          |                   |
+          v                   v
+    Fraud Probability    Feature Contributions
+    & Classification
+          |                   |
+          ---------------------
+                   |
+                   v
+             JSON RESPONSE
+                   |
+                   v
+          STREAMLIT DASHBOARD
+                   |
+                   v
+          RESULTS + EXPLANATION
 ```
 
 ## Features
@@ -168,7 +193,7 @@ The features `V1-V28` are anonymized PCA components. Their importance reflects m
 ## Project Structure
 
 ```text
-credit-card-fraud-detection/
+veytrix/
 |
 |-- api/
 |   |-- __init__.py
@@ -217,8 +242,8 @@ credit-card-fraud-detection/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/fulluhere/credit-card-fraud-detection.git
-cd credit-card-fraud-detection
+git clone https://github.com/fulluhere/veytrix.git
+cd veytrix
 ```
 
 ### 2. Create and activate a virtual environment

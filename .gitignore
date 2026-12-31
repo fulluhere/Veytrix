@@ -34,7 +34,6 @@ app/streamlit_app_old.py
 web/
 hf_space/
 plots/
-docs/screenshots/
 
 # Old source files from the previous pipeline
 src/explain.py
