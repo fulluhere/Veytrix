@@ -16,6 +16,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 import json
 
+import logging
 import joblib
 import numpy as np
 import pandas as pd
@@ -237,9 +238,10 @@ def predict(transaction: TransactionRequest):
             "top_shap_features": top_features
         }
 
-    except Exception as error:
+    except Exception:
+        logging.exception("Prediction failed")
 
         raise HTTPException(
             status_code=500,
-            detail=f"Prediction failed: {str(error)}"
+            detail="An internal error occurred during prediction"
         )
